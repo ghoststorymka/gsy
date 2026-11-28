@@ -1,1 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b0a">
+  <meta name="description" content="GHOSTSTORY — terminal com estética cyberpunk, efeitos visuais e ferramentas de sistema.">
+  <title>GHOSTSTORY</title>
+  <style>
+    :root {
+      --bg: #080b0a;
+      --panel: rgba(13, 20, 17, .88);
+      --line: rgba(87, 255, 155, .19);
+      --green: #65ff9b;
+      --green-soft: #a4ffc1;
+      --muted: #91a69a;
+      --white: #eefaf1;
+      --red: #ff5364;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--white); font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(34, 255, 119, .13), transparent 45%),
+        linear-gradient(rgba(4, 12, 8, .94), rgba(4, 9, 7, .98)),
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(100,255,150,.025) 4px);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background-image: linear-gradient(rgba(101,255,155,.035) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(101,255,155,.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 22px 0; border-bottom: 1px solid rgba(101,255,155,.12); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font: 800 15px var(--mono); letter-spacing: .12em; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; color: var(--green); border: 1px solid var(--green); box-shadow: 0 0 18px #65ff9b33; }
+    .nav-links { display: flex; gap: 25px; color: var(--muted); font: 12px var(--mono); }
+    .nav-links a { text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--green); }
+    .hero { padding: 92px 0 70px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font: 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); animation: pulse 1.6s infinite; }
+    h1 { margin: 23px 0 14px; font: 900 clamp(42px, 9vw, 88px)/.98 var(--mono); letter-spacing: -.09em; color: var(--white); text-shadow: 0 0 35px rgba(101,255,155,.18); }
+    h1 span { color: var(--green); }
+    .subtitle { max-width: 660px; margin: 0 auto; color: #a9b9ae; font-size: clamp(15px, 2vw, 18px); line-height: 1.75; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn { min-height: 48px; display: inline-flex; justify-content: center; align-items: center; gap: 10px; padding: 0 22px; border: 1px solid var(--green); border-radius: 4px; text-decoration: none; font: 700 12px var(--mono); letter-spacing: .04em; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px #65ff9b22; }
+    .btn-primary { background: var(--green); color: #061009; }
+    .btn-secondary { color: var(--green); background: rgba(101,255,155,.04); }
+    .fineprint { margin: 14px auto 0; color: #72877a; font: 11px var(--mono); }
+    .terminal {
+      width: min(760px, 100%); margin: 55px auto 0; text-align: left; overflow: hidden;
+      border: 1px solid rgba(101,255,155,.3); border-radius: 8px; background: rgba(3,8,5,.92);
+      box-shadow: 0 0 70px rgba(27,255,105,.08), 0 22px 70px #0008;
+    }
+    .terminal-top { display: flex; align-items: center; gap: 7px; padding: 13px 15px; border-bottom: 1px solid #65ff9b22; background: #0d1510; }
+    .traffic { width: 8px; height: 8px; border-radius: 50%; background: #405449; }
+    .traffic:first-child { background: #ff5967; } .traffic:nth-child(2) { background: #f4c95d; } .traffic:nth-child(3) { background: #65db8b; }
+    .terminal-title { margin-left: auto; color: #789080; font: 10px var(--mono); }
+    .terminal-body { padding: 21px 24px 25px; font: clamp(11px, 2vw, 13px)/1.95 var(--mono); color: #a3b8a8; }
+    .terminal-body .green { color: var(--green); }
+    .terminal-body .dim { color: #60766a; }
+    .cursor { display: inline-block; width: 7px; height: 14px; vertical-align: -2px; background: var(--green); animation: blink 1s steps(2) infinite; }
+    section { padding: 58px 0; }
+    .section-head { margin-bottom: 25px; }
+    .kicker { color: var(--green); font: 11px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin: 10px 0 0; font: 800 clamp(25px, 4vw, 36px) var(--mono); letter-spacing: -.06em; }
+    .section-desc { max-width: 650px; color: var(--muted); line-height: 1.7; font-size: 14px; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature { min-height: 164px; padding: 22px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+    .feature-icon { color: var(--green); font: 22px var(--mono); }
+    .feature h3 { margin: 15px 0 8px; font: 700 14px var(--mono); color: var(--white); }
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .download-panel { display: grid; grid-template-columns: 1.2fr .8fr; gap: 25px; align-items: center; padding: 30px; border: 1px solid rgba(101,255,155,.28); border-radius: 8px; background: linear-gradient(115deg, rgba(21,42,28,.85), rgba(9,16,12,.9)); }
+    .download-panel p { color: var(--muted); line-height: 1.7; font-size: 14px; }
+    .download-side { padding: 18px; border: 1px solid var(--line); border-radius: 5px; background: #050a07; font: 12px/1.8 var(--mono); color: #9ab0a0; }
+    .download-side strong { color: var(--green); font-weight: 500; }
+    .notice { margin-top: 17px; padding: 13px 15px; border-left: 2px solid #e5c66a; background: rgba(229,198,106,.06); color: #b8ad89; font-size: 12px; line-height: 1.6; }
+    footer { margin-top: 35px; padding: 25px 0 35px; border-top: 1px solid rgba(101,255,155,.12); color: #718378; font: 11px var(--mono); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @keyframes pulse { 50% { opacity: .35; } }
+    @keyframes blink { to { visibility: hidden; } }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 30px, 560px); }
+      .nav-links { gap: 13px; font-size: 10px; }
+      .hero { padding: 70px 0 45px; }
+      .terminal { margin-top: 38px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .download-panel { grid-template-columns: 1fr; padding: 23px; }
+    }
+    @media (max-width: 460px) {
+      .nav { align-items: flex-start; }
+      .nav-links { flex-direction: column; align-items: flex-end; gap: 7px; }
+      .brand { font-size: 12px; }
+      .features { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+      .btn { width: 100%; }
+      .terminal-body { padding: 16px; }
+      section { padding: 43px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="GHOSTSTORY início"><span class="brand-mark">G</span> GHOSTSTORY</a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#recursos">RECURSOS</a>
+        <a href="#download">DOWNLOAD</a>
+        <a href="https://github.com/ghoststorymka/ghoststory" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+      </nav>
+    </div>
+  </header>
 
+  <main>
+    <section class="hero wrap">
+      <div class="eyebrow"><span class="dot"></span> TERMINAL EXPERIENCE // GSY</div>
+      <h1>ENTER THE<br><span>GHOST</span></h1>
+      <p class="subtitle">Um terminal com atmosfera cyberpunk, efeitos visuais e ferramentas para explorar informações do seu sistema. Visual de filme. Comandos de verdade.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/ghoststorymka/ghoststory" target="_blank" rel="noopener noreferrer">↧ ACESSAR DOWNLOAD NO GITHUB</a>
+        <a class="btn btn-secondary" href="#recursos">EXPLORAR RECURSOS ↓</a>
+      </div>
+      <p class="fineprint">PROJETO INDEPENDENTE · GHOSTSTORY / GSY</p>
+
+      <div class="terminal" aria-label="Prévia decorativa do terminal">
+        <div class="terminal-top"><i class="traffic"></i><i class="traffic"></i><i class="traffic"></i><span class="terminal-title">ghoststory — session.local</span></div>
+        <div class="terminal-body">
+          <div class="dim">GHOSTBIOS v13.13 // INITIALIZING...</div>
+          <div><span class="green">[ OK ]</span> Loading visual interface</div>
+          <div><span class="green">[ OK ]</span> System modules ready</div>
+          <div><span class="green">[ OK ]</span> Terminal environment started</div>
+          <br>
+          <div class="green">┌─[ GHOSTSTORY ]────────────────────────</div>
+          <div>│ Status: <span class="green">ONLINE</span></div>
+          <div>│ Mode: local terminal</div>
+          <div>│ Type <span class="green">help</span> to explore commands</div>
+          <div class="green">└─$ <span class="cursor"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recursos" class="wrap">
+      <div class="section-head">
+        <div class="kicker">01 / O QUE TEM LÁ DENTRO</div>
+        <h2>MAIS QUE UMA APARÊNCIA.</h2>
+        <p class="section-desc">O GHOSTSTORY mistura uma interface temática com recursos de terminal. Alguns elementos são efeitos visuais; outros consultam informações reais do computador.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">▤</div><h3>PAINEL DO SISTEMA</h3><p>Consulte dados do computador, como sistema operacional, processador, memória e armazenamento.</p></article>
+        <article class="feature"><div class="feature-icon">◉</div><h3>MONITORAMENTO</h3><p>Visualize informações de uso da CPU, memória e processos em execução.</p></article>
+        <article class="feature"><div class="feature-icon">⌘</div><h3>COMANDOS REAIS</h3><p>O ambiente utiliza Bash e pode executar comandos do sistema com as permissões do usuário.</p></article>
+        <article class="feature"><div class="feature-icon">▧</div><h3>VISUAL CYBER</h3><p>Inicialização temática, efeitos Matrix, animações e elementos em estilo terminal.</p></article>
+        <article class="feature"><div class="feature-icon">◷</div><h3>INFORMAÇÕES LOCAIS</h3><p>Exibe dados consultados diretamente no ambiente em que o programa está sendo executado.</p></article>
+        <article class="feature"><div class="feature-icon">✳</div><h3>PROJETO INDEPENDENTE</h3><p>Uma experiência experimental criada para unir estética, terminal e curiosidade técnica.</p></article>
+      </div>
+    </section>
+
+    <section id="download" class="wrap">
+      <div class="download-panel">
+        <div>
+          <div class="kicker">02 / PEGUE O PROJETO</div>
+          <h2>ENTRE NO GITHUB.</h2>
+          <p>O botão abre o repositório oficial informado para o projeto. Na página do GitHub, use o botão verde <strong>Code</strong> e escolha <strong>Download ZIP</strong> para baixar os arquivos disponíveis.</p>
+          <a class="btn btn-primary" href="https://github.com/ghoststorymka/ghoststory" target="_blank" rel="noopener noreferrer">↗ IR PARA GITHUB</a>
+          <div class="notice"><strong>Atenção:</strong> o link leva ao repositório, não a um instalador direto. Confira os arquivos, instruções e requisitos antes de executar qualquer script. O terminal pode executar comandos reais.</div>
+        </div>
+        <div class="download-side">
+          <div><strong>REPOSITORY</strong></div>
+          <div>github.com/ghoststorymka/ghoststory</div>
+          <br>
+          <div><strong>DOWNLOAD STEPS</strong></div>
+          <div>01. Open repository</div>
+          <div>02. Select <strong>Code</strong></div>
+          <div>03. Choose <strong>Download ZIP</strong></div>
+          <br>
+          <div class="dim">/// REVIEW BEFORE RUNNING</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>GHOSTSTORY // GSY</span>
+      <span>UMA PÁGINA CONCEITUAL INDEPENDENTE</span>
+      <span>© <span id="year"></span></span>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
