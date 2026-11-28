@@ -80,7 +80,7 @@ Clone o repositório:
 
 ```bash
 git clone https://github.com/ghoststorymka/gsy.git
-cd ghoststory
+cd gsy
 ```
 
 Também é possível baixar o projeto como ZIP pelo GitHub e abrir a pasta no terminal.
