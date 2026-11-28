@@ -6,7 +6,9 @@ O projeto foi criado por **MKA**, desenvolvedor indie. A ideia é experimentar e
 
 > **Atenção:** o GhostStory não é um sistema operacional, não é um emulador de terminal isolado e não é um ambiente seguro (*sandbox*). Os comandos são executados com as permissões do usuário que iniciou o programa.
 
-**PARA TERMUX!!!!!!* Instale o dos2unix, bash, awk, ps e o tput (sem esses comandos pode acabar tanto erro!!!! qualquer problema consute uma IA {claude, gemini ou chatgpt}]
+*PARA TERMUX!!!!!!*
+Instale o dos2unix, bash, awk, ps e o tput (sem esses comandos pode acabar tanto erro!!!! qualquer problema consute uma IA {claude, gemini ou chatgpt}]
+
 ---
 
 ## ✨ Recursos
