@@ -1,4 +1,4 @@
-#  GhostStory Terminal (GSY)
+#  GhostStory (GSY)
 
 **GhostStory Terminal** é um projeto independente de terminal personalizado, escrito em **Bash**. A proposta é reunir a experiência de um shell real com uma interface temática, animações em caracteres, atalhos e ferramentas simples para consultar informações do computador.
 
