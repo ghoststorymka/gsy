@@ -198,7 +198,7 @@ O projeto também menciona a ideia de desenvolver futuramente uma versão HTML c
 
 **MKA** — desenvolvedor indie.
 
-Projeto: [GhostStory Terminal](https://github.com/ghoststorymka/gsy)
+Projeto: [GhostStory](https://github.com/ghoststorymka/gsy)
 
 ---
 
