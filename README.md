@@ -1,6 +1,6 @@
 #  GhostStory (GSY)
 
-**GhostStory Terminal** é um projeto independente de terminal personalizado, escrito em **Bash**. A proposta é reunir a experiência de um shell real com uma interface temática, animações em caracteres, atalhos e ferramentas simples para consultar informações do computador.
+**GhostStory** é um projeto independente de terminal personalizado, escrito em **Bash**. A proposta é reunir a experiência de um shell real com uma interface temática, animações em caracteres, atalhos e ferramentas simples para consultar informações do computador.
 
 O projeto foi criado por **MKA**, desenvolvedor indie. A ideia é experimentar e deixar o uso do terminal mais visual e divertido, sem deixar de executar comandos Bash de verdade.
 
@@ -11,7 +11,7 @@ Instale o dos2unix, bash, awk, ps e o tput (sem esses comandos pode acabar tanto
 
 ---
 
-## ✨ Recursos
+##  Recursos
 
 ### Terminal Bash
 
@@ -55,7 +55,7 @@ A sequência de inicialização é uma apresentação visual. As mensagens de bo
 
 ---
 
-## 💻 Compatibilidade
+##  Compatibilidade
 
 O material do projeto indica estes ambientes como alvos:
 
@@ -75,7 +75,7 @@ Alguns recursos usam também `tput`, `nproc`, `seq`, `fmt` ou `column`. A dispon
 
 ---
 
-## 📥 Instalação e execução
+##  Instalação e execução
 
 ### 1. Baixe o projeto
 
@@ -151,7 +151,7 @@ Também há aliases para colorir a saída de `ls` e `grep`.
 
 ---
 
-## 📊 Sobre os indicadores
+##  Sobre os indicadores
 
 Os painéis consultam informações do ambiente, mas alguns cálculos são simplificados:
 
@@ -164,7 +164,7 @@ Por isso, use os valores como informações básicas e ilustrativas, não como f
 
 ---
 
-## ⚠️ Segurança e limitações conhecidas
+##  Segurança e limitações conhecidas
 
 O GhostStory executa a linha digitada usando `eval`. Isso permite que comandos e recursos do Bash funcionem, mas também significa que uma instrução digitada pode alterar arquivos, configurações ou o próprio sistema, conforme as permissões do usuário.
 
@@ -179,7 +179,7 @@ Algumas funções podem apresentar diferenças ou falhas dependendo do sistema, 
 
 ---
 
-## 🛠️ Desenvolvimento e contribuições
+##  Desenvolvimento e contribuições
 
 O projeto está em desenvolvimento. Relatos de bugs e sugestões podem ser enviados pela área de [Issues do GitHub](https://github.com/ghoststorymka/gsy/issues).
 
@@ -194,7 +194,7 @@ O projeto também menciona a ideia de desenvolver futuramente uma versão HTML c
 
 ---
 
-## 👨‍💻 Autor
+##  Autor
 
 **MKA** — desenvolvedor indie.
 
