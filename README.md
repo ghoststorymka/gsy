@@ -201,7 +201,3 @@ O projeto também menciona a ideia de desenvolver futuramente uma versão HTML c
 Projeto: [GhostStory](https://github.com/ghoststorymka/gsy)
 
 ---
-
-## 📄 Licença
-
-O pacote analisado não contém um arquivo de licença. Até que uma licença seja adicionada pelo autor, não presuma que o código está liberado para reutilização, modificação ou redistribuição.
